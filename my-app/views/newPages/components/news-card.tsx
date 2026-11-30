@@ -44,7 +44,7 @@ export function NewsCard({ article }: NewsCardProps) {
 
           {/* Title */}
           <h3 className="font-bold text-base sm:text-[17px] text-[#1E1917] leading-snug group-hover:text-[#9A1C1F] transition-colors line-clamp-2">
-            <Link href={`#${article.slug}`}>{article.title}</Link>
+            <Link href={`/news/${article.slug}`}>{article.title}</Link>
           </h3>
 
           {/* Description */}
@@ -56,7 +56,7 @@ export function NewsCard({ article }: NewsCardProps) {
         {/* Footer info */}
         <div className="mt-5 pt-3.5 border-t border-[#EAE2D5]/70 flex items-center justify-between text-xs">
           <Link
-            href={`#${article.slug}`}
+            href={`/news/${article.slug}`}
             className="font-bold text-[#9A1C1F] hover:underline inline-flex items-center gap-1 transition-all group/link"
           >
             <span>Chi tiết bài viết</span>

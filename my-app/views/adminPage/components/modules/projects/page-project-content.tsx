@@ -15,6 +15,7 @@ import type {
 } from "../../../types/projects/page-project.type";
 import { ProjectHeaderActions } from "./project-header-actions";
 import { ProjectTabNav } from "./project-tab-nav";
+import { SidebarBannersEditor } from "../sidebar-banners-editor";
 import { ProjectHeaderTab } from "./project-header-tab";
 import { ProjectFilterTab } from "./project-filter-tab";
 import { ProjectProcedureTab } from "./project-procedure-tab";
@@ -207,6 +208,18 @@ export function PageProjectContent() {
             }
             onChange={(cta) =>
               setDraft((current) => (current ? { ...current, cta } : current))
+            }
+          />
+        )}
+        {activeTab === "sidebarBanners" && (
+          <SidebarBannersEditor
+            title="Banner Quảng Cáo / Liên Kết Trang Chi Tiết Dự Án"
+            subtitle="Hiển thị dưới danh sách 3 dự án ở cột bên phải trong trang chi tiết dự án"
+            data={draft.sidebarBanners ?? []}
+            onChange={(sidebarBanners) =>
+              setDraft((current) =>
+                current ? { ...current, sidebarBanners } : current,
+              )
             }
           />
         )}

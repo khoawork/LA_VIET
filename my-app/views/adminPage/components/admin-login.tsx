@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
@@ -13,7 +13,6 @@ import {
   ArrowLeft,
   AlertCircle,
   Loader2,
-  KeyRound,
 } from "lucide-react";
 
 export function AdminLogin() {
@@ -21,60 +20,11 @@ export function AdminLogin() {
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") || "/admin/dashboard";
 
-  const [email, setEmail] = useState("admin@laviet.vn");
+  const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [isSsoLoading, setIsSsoLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-
-  // 1. Tự động bắt mã Authorization Code từ SSO Hub khi Keycloak redirect về
-  useEffect(() => {
-    const code = searchParams.get("code");
-    if (code) {
-      setIsSsoLoading(true);
-      setErrorMessage(null);
-      const redirectUri = window.location.origin + window.location.pathname;
-
-      fetch("/api/auth/sso-callback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ code, redirectUri }),
-      })
-        .then(async (res) => {
-          const result = await res.json().catch(() => null);
-          if (res.ok && result?.success) {
-            router.push(callbackUrl);
-            router.refresh();
-          } else {
-            setErrorMessage(result?.message || "Xác thực SSO thất bại.");
-          }
-        })
-        .catch(() => {
-          setErrorMessage("Không thể kết nối đến máy chủ SSO.");
-        })
-        .finally(() => {
-          setIsSsoLoading(false);
-        });
-    }
-  }, [searchParams, router, callbackUrl]);
-
-  // 2. Chuyển hướng sang SSO Hub Keycloak
-  const handleSSORedirect = () => {
-    setIsSsoLoading(true);
-    const redirectUri = window.location.origin + window.location.pathname;
-    const keycloakBaseUrl =
-      process.env.NEXT_PUBLIC_KEYCLOAK_URL || "http://localhost:8888";
-    const clientId = "app-b";
-
-    const authUrl = `${keycloakBaseUrl}/realms/sso-platform/protocol/openid-connect/auth?client_id=${encodeURIComponent(
-      clientId
-    )}&response_type=code&redirect_uri=${encodeURIComponent(
-      redirectUri
-    )}&scope=openid profile email`;
-
-    window.location.href = authUrl;
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -154,44 +104,7 @@ export function AdminLogin() {
             </div>
           )}
 
-          {/* NÚT ĐĂNG NHẬP SSO HUB (NỔI BẬT) */}
-          <div className="mb-6">
-            <button
-              type="button"
-              onClick={handleSSORedirect}
-              disabled={isSsoLoading || isLoading}
-              className="w-full py-3.5 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-[#d1a25b] to-[#b88c47] hover:from-[#dfb36e] hover:to-[#c69a54] text-[#1E1917] shadow-lg shadow-[#d1a25b]/30 flex items-center justify-center gap-2.5 transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer"
-            >
-              {isSsoLoading ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin text-[#1E1917]" />
-                  <span>Đang kết nối SSO Hub...</span>
-                </>
-              ) : (
-                <>
-                  <KeyRound className="w-4 h-4 text-[#1E1917]" />
-                  <span>ĐĂNG NHẬP VỚI SSO HUB</span>
-                </>
-              )}
-            </button>
-            <p className="text-[11px] text-center text-stone-500 mt-2">
-              Dùng chung tài khoản với Trung Tâm Công Nghiệp Sáng Tạo
-            </p>
-          </div>
-
-          {/* Dải phân cách */}
-          <div className="relative mb-6">
-            <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-[#d9c7ae]" />
-            </div>
-            <div className="relative flex justify-center text-[10px]">
-              <span className="bg-[#f7f5f1] px-3 font-bold uppercase tracking-wider text-stone-400">
-                HOẶC TÀI KHOẢN CỤC BỘ
-              </span>
-            </div>
-          </div>
-
-          {/* Form đăng nhập cục bộ */}
+          {/* Form đăng nhập */}
           <form onSubmit={handleSubmit} className="space-y-4">
             {/* Email Field */}
             <div className="space-y-1.5">
@@ -211,7 +124,7 @@ export function AdminLogin() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
-                  placeholder="admin@laviet.vn"
+                  placeholder="Nhập email..."
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-[#e2d3bf] bg-white text-sm text-[#1E1917] placeholder-stone-400 focus:outline-none focus:border-[#a21f1f] focus:ring-2 focus:ring-[#a21f1f]/20 transition-all font-normal"
                 />
               </div>
@@ -249,7 +162,7 @@ export function AdminLogin() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
-                  placeholder="••••••••"
+                  placeholder="Nhập mật khẩu..."
                   className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-[#e2d3bf] bg-white text-sm text-[#1E1917] placeholder-stone-400 focus:outline-none focus:border-[#a21f1f] focus:ring-2 focus:ring-[#a21f1f]/20 transition-all font-normal"
                 />
                 <button
@@ -269,7 +182,7 @@ export function AdminLogin() {
             {/* Submit Button */}
             <button
               type="submit"
-              disabled={isLoading || isSsoLoading}
+              disabled={isLoading}
               className="w-full py-3 px-4 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#a21f1f] hover:bg-[#831618] text-white shadow-lg shadow-[#a21f1f]/20 flex items-center justify-center gap-2 transition-all active:scale-[0.99] disabled:opacity-50 cursor-pointer"
             >
               {isLoading ? (

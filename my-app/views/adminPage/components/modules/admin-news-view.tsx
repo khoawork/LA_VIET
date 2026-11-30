@@ -13,6 +13,7 @@ import {
   NewsArticlesTab,
   NewsStatsTab,
   NewsCtaTab,
+  NewsBannersTab,
   NewsSeoTab,
   NewsArticlesManagement,
   NewsCategoriesManagement,
@@ -197,6 +198,15 @@ export function AdminNewsView({ initialMainTab = "content" }: AdminNewsViewProps
                 <NewsCtaTab
                   data={formData.cta}
                   onChange={(cta) => setFormData({ ...formData, cta })}
+                />
+              )}
+
+              {activeSectionTab === "banners" && (
+                <NewsBannersTab
+                  data={formData.sidebarBanners ?? []}
+                  onChange={(sidebarBanners) =>
+                    setFormData({ ...formData, sidebarBanners })
+                  }
                 />
               )}
 

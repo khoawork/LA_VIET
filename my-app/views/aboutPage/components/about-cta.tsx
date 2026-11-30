@@ -34,7 +34,7 @@ export function AboutCta({ data }: AboutCtaProps) {
               <span>{badge}</span>
             </div>
 
-            <h2 className="font-bold text-2xl sm:text-3xl md:text-4xl text-white tracking-tight uppercase leading-snug">
+            <h2 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-bold tracking-tight uppercase text-white leading-[1.24]">
               <FormattedColorText text={heading} as="span" />
             </h2>
 

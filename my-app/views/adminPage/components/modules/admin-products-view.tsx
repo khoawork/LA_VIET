@@ -19,8 +19,10 @@ import {
   RefreshCw,
   Info,
   Loader2,
+  Image as ImageIcon,
 } from "lucide-react";
 import type { ProductsPagePropsType } from "@/shared/schema/pages/page-product.schema";
+import { SidebarBannersEditor } from "./sidebar-banners-editor";
 
 interface ProductItem {
   id: number;
@@ -43,7 +45,7 @@ export function AdminProductsView() {
   const [loading, setLoading] = useState(true);
   const [isPending, startTransition] = useTransition();
   const [saving, setSaving] = useState(false);
-  const [activeTab, setActiveTab] = useState<"hero" | "products">("hero");
+  const [activeTab, setActiveTab] = useState<"hero" | "products" | "banners">("hero");
 
   // Form State
   const [pageName, setPageName] = useState("");
@@ -364,6 +366,18 @@ export function AdminProductsView() {
           <span>
             Sản phẩm hiển thị ({displayedCount}/{totalCount})
           </span>
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab("banners")}
+          className={`flex items-center gap-2 px-5 py-3.5 text-sm font-bold border-b-2 transition-all cursor-pointer ${
+            activeTab === "banners"
+              ? "border-[#a21f1f] text-[#a21f1f] bg-[#f7f5f1]/60"
+              : "border-transparent text-stone-600 hover:text-stone-900"
+          }`}
+        >
+          <ImageIcon className="w-4 h-4" />
+          <span>Banner chi tiết</span>
         </button>
       </div>
 
@@ -764,6 +778,17 @@ export function AdminProductsView() {
             </div>
           </div>
         </div>
+      )}
+      {/* Tab 3: Sidebar Banners */}
+      {activeTab === "banners" && (
+        <SidebarBannersEditor
+          title="Banner Quảng Cáo / Liên Kết Trang Chi Tiết Sản Phẩm"
+          subtitle="Hiển thị dưới danh sách 3 sản phẩm ở cột bên phải trong trang chi tiết sản phẩm"
+          data={pageProps.sidebarBanners ?? []}
+          onChange={(sidebarBanners) =>
+            setPageProps({ ...pageProps, sidebarBanners })
+          }
+        />
       )}
     </div>
   );

@@ -1,5 +1,6 @@
 import z from "zod";
 import { PagesRequestSchema } from "../pages.schema";
+import { SidebarBannerSchema } from "./sidebar-banner.schema";
 
 export const PageProjectHeaderSchema = z.object({
   breadcrumb: z.object({
@@ -93,6 +94,7 @@ export const PageProjectPropsSchema = z.object({
   filter: PageProjectFilterSchema.optional(),
   procedure: PageProjectProcedureSchema.optional(),
   cta: PageProjectCTASchema.optional(),
+  sidebarBanners: z.array(SidebarBannerSchema).optional().default([]),
 });
 
 export const PageProjectRequestSchema = PagesRequestSchema.omit({

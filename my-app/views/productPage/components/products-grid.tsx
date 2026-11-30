@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight, PackageOpen, Loader2 } from "lucide-react";
 import { PagePagination } from "@/shared/components/page-pagination";
 import { ProductItem } from "../types";
@@ -57,7 +58,10 @@ export function ProductsGrid({
                   className="bg-[linear-gradient(180deg,white_0%,#FAF4EB_100%)] outline outline-1 outline-[#E5DCD0] -outline-offset-1 flex flex-col justify-between overflow-hidden shadow-[0px_1px_2px_rgba(0,0,0,0.05)] hover:shadow-md transition-shadow group"
                 >
                   {/* Product Image Header */}
-                  <div className="relative aspect-[4/3] bg-[#FAF6EE] overflow-hidden">
+                  <Link
+                    href={`/products/${item.slug}`}
+                    className="relative aspect-[4/3] bg-[#FAF6EE] overflow-hidden block"
+                  >
                     <Image
                       src={item.image}
                       alt={item.name}
@@ -86,7 +90,7 @@ export function ProductsGrid({
                         {dimension}
                       </div>
                     )}
-                  </div>
+                  </Link>
 
                   {/* Card Body */}
                   <div className="p-6 flex-1 flex flex-col justify-between space-y-4">
@@ -95,7 +99,9 @@ export function ProductsGrid({
                         {categoryName}
                       </span>}
                       <h3 className="text-[#2B1F1A] text-[20px] font-bold leading-7 group-hover:text-[#B71C1C] transition-colors">
-                        {item.name}
+                        <Link href={`/products/${item.slug}`}>
+                          {item.name}
+                        </Link>
                       </h3>
                       <p className="text-[#61524D] text-[12px] leading-[19.5px] font-normal line-clamp-3 pt-1">
                         {item.description}
@@ -116,19 +122,19 @@ export function ProductsGrid({
 
                       {/* Actions Row */}
                       {buttonLabel && <div className="flex items-stretch gap-1 pt-1">
-                        <button
-                          type="button"
+                        <Link
+                          href={`/products/${item.slug}`}
                           className="flex-1 py-2.5 px-4 bg-[linear-gradient(180deg,#FAF6EE_0%,#F1E5D5_100%)] outline outline-1 outline-[#D9CEBE] -outline-offset-1 text-[#2B1F1A] text-[12px] font-semibold tracking-[0.6px] hover:bg-[#FAF6EE] transition-colors cursor-pointer text-center"
                         >
                           {buttonLabel}
-                        </button>
-                        <button
-                          type="button"
+                        </Link>
+                        <Link
+                          href={`/products/${item.slug}`}
                           aria-label="Xem chi tiết"
                           className="px-3 bg-[linear-gradient(90deg,#B71C1C_0%,#93000B_100%)] text-white flex items-center justify-center hover:opacity-95 transition-opacity cursor-pointer shrink-0 group/btn"
                         >
                           <ArrowUpRight className="w-4 h-4 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 transition-transform" />
-                        </button>
+                        </Link>
                       </div>}
                     </div>}
                   </div>

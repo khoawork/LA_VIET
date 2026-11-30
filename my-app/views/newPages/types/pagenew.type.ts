@@ -8,6 +8,7 @@ import {
   NewsStatsSectionSchema,
   NewsCtaSectionSchema,
   NewsSeoSectionSchema,
+  NewsSidebarBannerSchema,
   PageNewPropsSchema,
   CreatePageNewRequestSchema,
   UpdatePageNewRequestSchema,
@@ -23,6 +24,7 @@ export type NewsStatItemType = z.infer<typeof NewsStatItemSchema>;
 export type NewsStatsSectionType = z.infer<typeof NewsStatsSectionSchema>;
 export type NewsCtaSectionType = z.infer<typeof NewsCtaSectionSchema>;
 export type NewsSeoSectionType = z.infer<typeof NewsSeoSectionSchema>;
+export type NewsSidebarBannerType = z.infer<typeof NewsSidebarBannerSchema>;
 
 // Type tổng hợp toàn bộ props JSON của trang News
 export type PageNewPropsType = z.infer<typeof PageNewPropsSchema>;

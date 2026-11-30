@@ -3,6 +3,7 @@ import {
   PagesRequestSchema,
   PagesResponseSchema,
 } from "../pages.schema";
+import { SidebarBannerSchema } from "./sidebar-banner.schema";
 
 
 export const ProductsPagePropsSchema = z.object({
@@ -37,6 +38,7 @@ export const ProductsPagePropsSchema = z.object({
     })
     .optional(),
   displayedProductIds: z.array(z.number()).default([]),
+  sidebarBanners: z.array(SidebarBannerSchema).optional().default([]),
 });
 
 /**

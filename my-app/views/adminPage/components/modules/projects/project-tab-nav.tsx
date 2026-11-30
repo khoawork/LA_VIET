@@ -1,4 +1,4 @@
-import { BarChart3, Filter, ListOrdered, Megaphone } from "lucide-react";
+import { BarChart3, Filter, Image as ImageIcon, ListOrdered, Megaphone } from "lucide-react";
 import type { PageProjectSection } from "../../../types/projects/page-project.type";
 
 const tabs = [
@@ -6,6 +6,7 @@ const tabs = [
   { key: "filter", label: "Bộ lọc", Icon: Filter },
   { key: "procedure", label: "Quy trình", Icon: ListOrdered },
   { key: "cta", label: "CTA", Icon: Megaphone },
+  { key: "sidebarBanners", label: "Banner chi tiết", Icon: ImageIcon },
 ] as const;
 
 interface Props {

@@ -15,12 +15,19 @@ const IMAGE_MIME_TYPES = new Set([
   "image/gif",
   "image/svg+xml",
 ]);
+const VIDEO_MIME_TYPES = new Set([
+  "video/mp4",
+  "video/webm",
+  "video/ogg",
+  "video/quicktime",
+]);
 const WORD_MIME_TYPES: Record<string, string> = {
   doc: "application/msword",
   docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
 };
 
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
+const MAX_VIDEO_SIZE = 100 * 1024 * 1024;
 
 function isManagedPublicId(publicId: string, folder: string): boolean {
   if (!publicId.startsWith(`${folder}/`)) return false;
@@ -34,7 +41,7 @@ function isManagedPublicId(publicId: string, folder: string): boolean {
 function assetFromManagedUrl(
   value: string,
   folder: string,
-): { publicId: string; resourceType: "image" | "raw" } | null {
+): { publicId: string; resourceType: "image" | "video" | "raw" } | null {
   try {
     const url = new URL(value);
     if (url.protocol !== "https:" || url.hostname !== "res.cloudinary.com")
@@ -43,7 +50,9 @@ function assetFromManagedUrl(
     const resourceType = parts[1];
     if (
       parts[0] !== process.env.CLOUDINARY_CLOUD_NAME ||
-      (resourceType !== "image" && resourceType !== "raw") ||
+      (resourceType !== "image" &&
+        resourceType !== "video" &&
+        resourceType !== "raw") ||
       parts[2] !== "upload"
     ) {
       return null;
@@ -58,10 +67,13 @@ function assetFromManagedUrl(
     const publicId =
       resourceType === "raw"
         ? assetPath
-        : assetPath.replace(/\.(?:jpe?g|png|webp|gif|svg|avif|pdf)$/i, "");
+        : assetPath.replace(
+            /\.(?:jpe?g|png|webp|gif|svg|avif|pdf|mp4|webm|ogg|mov)$/i,
+            "",
+          );
     if (
       !isManagedPublicId(publicId, folder) ||
-      (publicId === assetPath && resourceType === "image")
+      (publicId === assetPath && resourceType !== "raw")
     )
       return null;
     return { publicId, resourceType };
@@ -92,19 +104,25 @@ export const POST = withErrorHandler(async (request: NextRequest) => {
 
   const extension = file.name.split(".").pop()?.toLowerCase() ?? "";
   const isImage = IMAGE_MIME_TYPES.has(file.type);
+  const isVideo =
+    VIDEO_MIME_TYPES.has(file.type) ||
+    ["mp4", "webm", "ogg", "mov"].includes(extension);
   const isPdf = extension === "pdf" && file.type === "application/pdf";
   const isWord = WORD_MIME_TYPES[extension] === file.type;
-  if (!isImage && !isPdf && !isWord) {
+  if (!isImage && !isVideo && !isPdf && !isWord) {
     return sendError(
-      "Chỉ chấp nhận ảnh JPG, PNG, WEBP, GIF, SVG, file PDF, DOC hoặc DOCX",
+      "Chỉ chấp nhận ảnh JPG, PNG, WEBP, GIF, SVG, video MP4, WEBM, OGG, MOV, file PDF, DOC hoặc DOCX",
       HttpStatus.BAD_REQUEST,
     );
   }
 
   // 2. Kiểm tra kích thước file
-  if (file.size > MAX_FILE_SIZE) {
+  const maxAllowedSize = isVideo ? MAX_VIDEO_SIZE : MAX_FILE_SIZE;
+  if (file.size > maxAllowedSize) {
     return sendError(
-      "Dung lượng file vượt quá giới hạn cho phép (tối đa 10MB)",
+      isVideo
+        ? "Dung lượng video vượt quá giới hạn cho phép (tối đa 100MB)"
+        : "Dung lượng file vượt quá giới hạn cho phép (tối đa 10MB)",
       HttpStatus.BAD_REQUEST,
     );
   }
@@ -114,7 +132,7 @@ export const POST = withErrorHandler(async (request: NextRequest) => {
   const buffer = Buffer.from(arrayBuffer);
 
   const result = await CloudinaryService.uploadBuffer(buffer, folder, {
-    resourceType: isWord ? "raw" : "image",
+    resourceType: isVideo ? "video" : isWord ? "raw" : "image",
     ...(isWord ? { publicId: `${randomUUID()}.${extension}` } : {}),
     optimizeImage: isImage,
   });
@@ -155,7 +173,9 @@ export const DELETE = withErrorHandler(async (request: NextRequest) => {
     !asset ||
     typeof asset.publicId !== "string" ||
     !isManagedPublicId(asset.publicId, folder) ||
-    (asset.resourceType !== "image" && asset.resourceType !== "raw")
+    (asset.resourceType !== "image" &&
+      asset.resourceType !== "video" &&
+      asset.resourceType !== "raw")
   ) {
     return sendError(
       "File không thuộc thư mục Cloudinary đã cấu hình",

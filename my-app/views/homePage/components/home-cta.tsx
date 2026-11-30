@@ -34,7 +34,7 @@ export function HomeCta({ data }: HomeCtaProps) {
             <span className="text-xs font-bold tracking-[0.22em] text-[#9A221A] uppercase">
               {data.tagline}
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[#231F20] tracking-tight">
+            <h2 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-bold tracking-tight text-[#231F20] leading-[1.24]">
               {data.title}
             </h2>
             <p className="text-sm sm:text-base text-[#68625B] leading-relaxed max-w-3xl">

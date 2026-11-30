@@ -10,7 +10,7 @@ cloudinary.config({
 export interface CloudinaryUploadResult {
   url: string;
   publicId: string;
-  resourceType: "image" | "raw";
+  resourceType: "image" | "video" | "raw";
   width?: number;
   height?: number;
   format?: string;
@@ -27,7 +27,7 @@ export class CloudinaryService {
     buffer: Buffer,
     folder: string,
     options: {
-      resourceType?: "image" | "raw";
+      resourceType?: "image" | "video" | "raw";
       publicId?: string;
       optimizeImage?: boolean;
     } = {},
@@ -91,7 +91,7 @@ export class CloudinaryService {
   /**
    * Xóa ảnh trên Cloudinary qua publicId
    */
-  static async deleteImage(publicId: string, resourceType: "image" | "raw" = "image"): Promise<unknown> {
+  static async deleteImage(publicId: string, resourceType: "image" | "video" | "raw" = "image"): Promise<unknown> {
     return cloudinary.uploader.destroy(publicId, { resource_type: resourceType });
   }
 }

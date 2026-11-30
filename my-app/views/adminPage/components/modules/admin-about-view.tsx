@@ -63,22 +63,17 @@ export function AdminAboutView() {
           partnersSection: { ...pageProps.partnersSection, items: updated },
         });
       } else {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const base64 = e.target?.result as string;
-          if (base64) {
-            const updated = [...pageProps.partnersSection.items];
-            updated[index] = { ...updated[index], logo: base64 };
-            setPageProps({
-              ...pageProps,
-              partnersSection: { ...pageProps.partnersSection, items: updated },
-            });
-          }
-        };
-        reader.readAsDataURL(file);
+        setAlert({
+          type: "error",
+          message: json?.message || "Không thể tải logo đối tác lên Cloudinary.",
+        });
       }
     } catch (err) {
       console.error("Failed to upload partner logo:", err);
+      setAlert({
+        type: "error",
+        message: "Lỗi kết nối khi tải logo đối tác lên Cloudinary.",
+      });
     } finally {
       setUploadingPartnerIdx(null);
     }
@@ -771,12 +766,13 @@ export function AdminAboutView() {
 
           {/* Workshop Block with Upload & Badge Input */}
           <div className="pt-4 border-t border-[#e2d3bf] space-y-4">
-            <h3 className="text-sm font-bold text-[#1E1917]">Khối Hình ảnh Xưởng Chế Tác</h3>
+            <h3 className="text-sm font-bold text-[#1E1917]">Khối Hình ảnh / Video Xưởng Chế Tác</h3>
 
-            {/* Image Uploader */}
+            {/* Image / Video Uploader */}
             <AboutImageUploader
-              label="Hình ảnh xưởng chế tác"
-              description="Tải ảnh từ máy tính (PNG, JPG, WEBP) hoặc dán link ảnh trực tiếp"
+              label="Hình ảnh hoặc Video xưởng chế tác"
+              description="Tải ảnh (PNG, JPG, WEBP) hoặc video (MP4, WEBM, MOV - tối đa 100MB) từ máy tính, hoặc dán link trực tiếp"
+              acceptVideo
               value={pageProps.technologySection.workshop.image}
               onChange={(newUrl) =>
                 setPageProps({
@@ -796,7 +792,7 @@ export function AdminAboutView() {
                 </label>
                 <input
                   type="text"
-                  value={pageProps.technologySection.workshop.badge || "XƯỞNG CHẾ TÁC HỘI HỌA"}
+                  value={pageProps.technologySection.workshop.badge ?? ""}
                   onChange={(e) =>
                     setPageProps({
                       ...pageProps,
@@ -1371,70 +1367,153 @@ export function AdminAboutView() {
             </div>
           </div>
 
-          {/* Testimonial */}
+          {/* Testimonials (3-column Auto-running) */}
           <div className="pt-4 border-t border-[#e2d3bf] space-y-4">
-            <h3 className="text-sm font-bold text-[#1E1917] flex items-center gap-2">
-              <Quote className="w-4 h-4 text-[#a21f1f]" />
-              Đánh Giá Bảo Chứng Chuyên Môn
-            </h3>
-
-            <div className="p-5 rounded-2xl bg-[#f7f5f1]/40 border border-[#e2d3bf] space-y-3">
-              <div className="space-y-1">
-                <label className="text-[11px] font-bold text-stone-700 uppercase">Lời trích dẫn (Quote)</label>
-                <textarea
-                  rows={3}
-                  value={pageProps.partnersSection.testimonial.quote}
-                  onChange={(e) =>
-                    setPageProps({
-                      ...pageProps,
-                      partnersSection: {
-                        ...pageProps.partnersSection,
-                        testimonial: { ...pageProps.partnersSection.testimonial, quote: e.target.value },
-                      },
-                    })
-                  }
-                  className="w-full px-3 py-2 rounded-lg bg-white border border-[#e2d3bf] text-xs italic text-stone-800 leading-relaxed"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-stone-700 uppercase">Tổ chức đánh giá</label>
-                  <input
-                    type="text"
-                    value={pageProps.partnersSection.testimonial.organization}
-                    onChange={(e) =>
-                      setPageProps({
-                        ...pageProps,
-                        partnersSection: {
-                          ...pageProps.partnersSection,
-                          testimonial: { ...pageProps.partnersSection.testimonial, organization: e.target.value },
-                        },
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-white border border-[#e2d3bf] text-xs font-normal text-[#a21f1f]"
-                  />
-                </div>
-
-                <div className="space-y-1">
-                  <label className="text-[11px] font-bold text-stone-700 uppercase">Ghi chú niên khoá</label>
-                  <input
-                    type="text"
-                    value={pageProps.partnersSection.testimonial.note}
-                    onChange={(e) =>
-                      setPageProps({
-                        ...pageProps,
-                        partnersSection: {
-                          ...pageProps.partnersSection,
-                          testimonial: { ...pageProps.partnersSection.testimonial, note: e.target.value },
-                        },
-                      })
-                    }
-                    className="w-full px-3 py-2 rounded-lg bg-white border border-[#e2d3bf] text-xs text-stone-600"
-                  />
-                </div>
-              </div>
+            <div className="flex items-center justify-between gap-2">
+              <h3 className="text-sm font-bold text-[#1E1917] flex items-center gap-2">
+                <Quote className="w-4 h-4 text-[#a21f1f]" />
+                Đánh Giá Bảo Chứng Chuyên Môn (Hiển thị 3 cột tự động chạy)
+              </h3>
+              <button
+                type="button"
+                onClick={() => {
+                  const currentList =
+                    pageProps.partnersSection.testimonials &&
+                    pageProps.partnersSection.testimonials.length > 0
+                      ? pageProps.partnersSection.testimonials
+                      : pageProps.partnersSection.testimonial?.quote
+                        ? [pageProps.partnersSection.testimonial]
+                        : [];
+                  setPageProps({
+                    ...pageProps,
+                    partnersSection: {
+                      ...pageProps.partnersSection,
+                      testimonials: [
+                        ...currentList,
+                        { quote: "", organization: "", note: "", avatar: "" },
+                      ],
+                    },
+                  });
+                }}
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-[#9A1C1F] text-white text-xs font-bold hover:bg-[#801417] cursor-pointer"
+              >
+                <Plus className="w-3.5 h-3.5" /> Thêm đánh giá
+              </button>
             </div>
+
+            {(() => {
+              const testimonialList =
+                pageProps.partnersSection.testimonials &&
+                pageProps.partnersSection.testimonials.length > 0
+                  ? pageProps.partnersSection.testimonials
+                  : [pageProps.partnersSection.testimonial];
+
+              const updateTestimonials = (
+                nextList: typeof testimonialList,
+              ) => {
+                setPageProps({
+                  ...pageProps,
+                  partnersSection: {
+                    ...pageProps.partnersSection,
+                    testimonials: nextList,
+                    testimonial: nextList[0] ?? pageProps.partnersSection.testimonial,
+                  },
+                });
+              };
+
+              return (
+                <div className="space-y-4">
+                  {testimonialList.map((tItem, tIdx) => (
+                    <div
+                      key={tIdx}
+                      className="p-5 rounded-2xl bg-[#f7f5f1]/40 border border-[#e2d3bf] space-y-3 relative"
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-bold text-[#9A1C1F]">
+                          Đánh giá #{tIdx + 1}
+                        </span>
+                        {testimonialList.length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              updateTestimonials(
+                                testimonialList.filter((_, i) => i !== tIdx),
+                              )
+                            }
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-rose-600 hover:underline cursor-pointer"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" /> Xóa
+                          </button>
+                        )}
+                      </div>
+
+                      <div className="space-y-1">
+                        <label className="text-[11px] font-bold text-stone-700 uppercase">
+                          Lời trích dẫn (Quote)
+                        </label>
+                        <textarea
+                          rows={2}
+                          value={tItem.quote}
+                          onChange={(e) => {
+                            const updated = [...testimonialList];
+                            updated[tIdx] = { ...updated[tIdx], quote: e.target.value };
+                            updateTestimonials(updated);
+                          }}
+                          className="w-full px-3 py-2 rounded-lg bg-white border border-[#e2d3bf] text-xs italic text-stone-800 leading-relaxed"
+                        />
+                      </div>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-1">
+                          <label className="text-[11px] font-bold text-stone-700 uppercase">
+                            Tổ chức đánh giá
+                          </label>
+                          <input
+                            type="text"
+                            value={tItem.organization}
+                            onChange={(e) => {
+                              const updated = [...testimonialList];
+                              updated[tIdx] = {
+                                ...updated[tIdx],
+                                organization: e.target.value,
+                              };
+                              updateTestimonials(updated);
+                            }}
+                            className="w-full px-3 py-2 rounded-lg bg-white border border-[#e2d3bf] text-xs font-normal text-[#a21f1f]"
+                          />
+                        </div>
+
+                        <div className="space-y-1">
+                          <label className="text-[11px] font-bold text-stone-700 uppercase">
+                            Ghi chú niên khoá
+                          </label>
+                          <input
+                            type="text"
+                            value={tItem.note}
+                            onChange={(e) => {
+                              const updated = [...testimonialList];
+                              updated[tIdx] = { ...updated[tIdx], note: e.target.value };
+                              updateTestimonials(updated);
+                            }}
+                            className="w-full px-3 py-2 rounded-lg bg-white border border-[#e2d3bf] text-xs text-stone-600"
+                          />
+                        </div>
+                      </div>
+
+                      <ImageUrlUploadField
+                        label="Ảnh đại diện / Avatar"
+                        value={tItem.avatar ?? ""}
+                        onChange={(avatar) => {
+                          const updated = [...testimonialList];
+                          updated[tIdx] = { ...updated[tIdx], avatar };
+                          updateTestimonials(updated);
+                        }}
+                      />
+                    </div>
+                  ))}
+                </div>
+              );
+            })()}
           </div>
         </div>
       )}

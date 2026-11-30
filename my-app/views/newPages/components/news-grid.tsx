@@ -99,7 +99,7 @@ export function NewsGrid({ data }: { data: NewsArticlesSectionType }) {
           <span className="text-[11px] font-bold tracking-[0.25em] text-[#9A1C1F] uppercase block mb-1">
             {data.eyebrow}
           </span>
-          <h2 className="font-bold text-xl sm:text-2xl text-[#1E1917] tracking-tight uppercase">
+          <h2 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-bold tracking-tight uppercase text-[#231F20] leading-[1.24]">
             {data.title}
           </h2>
         </div>

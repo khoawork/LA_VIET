@@ -18,7 +18,7 @@ function isCloudinaryUrl(value: string): boolean {
   }
 }
 
-async function uploadImage(file: File): Promise<UploadedImage> {
+export async function uploadImage(file: File): Promise<UploadedImage> {
   const formData = new FormData();
   formData.append("file", file);
 

@@ -16,21 +16,39 @@ export function AboutTechnology({ data }: AboutTechnologyProps) {
   const workshopImage = data.workshop?.image;
   const workshopBadge = data.workshop?.badge;
   const workshopCaption = data.workshop?.caption;
+  const isWorkshopVideo = Boolean(
+    workshopImage &&
+      (workshopImage.trim().toLowerCase().startsWith("data:video/") ||
+        workshopImage.toLowerCase().includes("/video/upload/") ||
+        /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(workshopImage.trim())),
+  );
 
   if (!badge && !heading && !description && !workshopImage && stats.length === 0) return null;
 
   return (
     <section className="mb-10 sm:mb-12">
       <div className="grid lg:grid-cols-12 gap-8 items-stretch">
-        {/* Left Column: Workshop Image */}
+        {/* Left Column: Workshop Image or Video */}
         {workshopImage && <div className="lg:col-span-5 min-h-[380px] lg:min-h-[500px] relative bg-stone-900 rounded-2xl shadow-sm overflow-hidden flex flex-col justify-end border border-[#EAE2D5]/80">
-          <Image
-            src={workshopImage}
-            alt={workshopBadge || heading}
-            fill
-            className="object-cover"
-          />
-          {(workshopBadge || workshopCaption) && <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent p-6 sm:p-8 flex flex-col justify-end">
+          {isWorkshopVideo ? (
+            <video
+              src={workshopImage}
+              autoPlay
+              loop
+              muted
+              playsInline
+              controls
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+          ) : (
+            <Image
+              src={workshopImage}
+              alt={workshopBadge || heading}
+              fill
+              className="object-cover"
+            />
+          )}
+          {(workshopBadge || workshopCaption) && <div className={`pointer-events-none relative z-10 bg-gradient-to-t from-black/85 via-black/35 to-transparent p-6 sm:p-8 pt-20 flex flex-col justify-end ${isWorkshopVideo ? "pb-14 sm:pb-16" : ""}`}>
             {workshopBadge && <div className="flex items-center gap-1.5 text-amber-300 text-xs font-bold uppercase tracking-wider">
               <Palette className="w-4 h-4 text-amber-300" />
               <span>{workshopBadge}</span>
@@ -51,7 +69,7 @@ export function AboutTechnology({ data }: AboutTechnologyProps) {
               </span>
             </div>
 
-            <h2 className="text-[#1E1917] text-2xl sm:text-3xl font-bold uppercase leading-tight">
+            <h2 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-bold tracking-tight uppercase text-[#231F20] leading-[1.24]">
               <FormattedColorText text={heading} as="span" />
             </h2>
 

@@ -5,6 +5,7 @@ import {
   BarChart3,
   Megaphone,
   Globe,
+  Image as ImageIcon,
   LucideIcon,
 } from "lucide-react";
 
@@ -14,6 +15,7 @@ export type SectionTab =
   | "articles"
   | "stats"
   | "cta"
+  | "banners"
   | "seo";
 
 interface TabItem {
@@ -28,6 +30,7 @@ export const NEWS_SECTION_TABS: TabItem[] = [
   { id: "articles", label: "Lưới bài viết & Lọc", icon: Grid },
   { id: "stats", label: "Thống kê Khảo cứu", icon: BarChart3 },
   { id: "cta", label: "CTA", icon: Megaphone },
+  { id: "banners", label: "Banner chi tiết", icon: ImageIcon },
   { id: "seo", label: "Cấu hình SEO", icon: Globe },
 ];
 

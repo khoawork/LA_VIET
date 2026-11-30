@@ -29,14 +29,7 @@ export function ProductsHero({
   const heading = heroData?.heading;
   const description =
     heroData?.description;
-  const metrics =
-    heroData?.metrics && heroData.metrics.length > 0
-      ? heroData.metrics
-      : [
-          { value: "100%", label: "SƠN TA TỰ NHIÊN" },
-          { value: "06+", label: "THÁNG CHẾ TÁC" },
-          { value: "ĐỘC BẢN", label: "KHÔNG BẢN SAO" },
-        ];
+  const metrics = heroData?.metrics ?? [];
   return (
     <section className="w-full bg-[#F3E9DA] border-b border-[#E5DCD0] py-2">
       <div className="w-full max-w-[1400px] mx-auto px-4 sm:px-8 lg:px-12 space-y-8">
@@ -54,7 +47,7 @@ export function ProductsHero({
 
         {/* Title, Description & Dynamic Metrics */}
         <div className="space-y-4">
-          <h1 className="text-3xl sm:text-4xl lg:text-[36px] font-extrabold uppercase text-[#2B1F1A] leading-tight sm:leading-10 tracking-tight whitespace-pre-line">
+          <h1 className="text-xl sm:text-2xl lg:text-4xl xl:text-5xl font-bold uppercase text-[#231F20] leading-[1.24] tracking-tight whitespace-pre-line">
             {heading}
           </h1>
 
@@ -64,23 +57,25 @@ export function ProductsHero({
             </p>
 
             {/* Dynamic Metrics */}
-            <div className="flex items-center gap-6 shrink-0 pt-2 lg:pt-0">
-              {metrics.map((metric, idx) => (
-                <div key={idx} className="flex items-center gap-6">
-                  <div className="flex items-center gap-2">
-                    <span className="text-[#B71C1C] text-[14px] font-bold uppercase tracking-[0.6px]">
-                      {metric.value}
-                    </span>
-                    <span className="text-[#61524D] text-[11px] font-semibold uppercase tracking-[0.6px] leading-4 whitespace-pre-line">
-                      {metric.label}
-                    </span>
+            {metrics.length > 0 && (
+              <div className="flex items-center gap-6 shrink-0 pt-2 lg:pt-0">
+                {metrics.map((metric, idx) => (
+                  <div key={idx} className="flex items-center gap-6">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[#B71C1C] text-[14px] font-bold uppercase tracking-[0.6px]">
+                        {metric.value}
+                      </span>
+                      <span className="text-[#61524D] text-[11px] font-semibold uppercase tracking-[0.6px] leading-4 whitespace-pre-line">
+                        {metric.label}
+                      </span>
+                    </div>
+                    {idx < metrics.length - 1 && (
+                      <div className="w-[1px] h-4 bg-[#D9CEBE]" />
+                    )}
                   </div>
-                  {idx < metrics.length - 1 && (
-                    <div className="w-[1px] h-4 bg-[#D9CEBE]" />
-                  )}
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 

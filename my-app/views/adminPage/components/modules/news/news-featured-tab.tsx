@@ -1,5 +1,6 @@
-import { ImagePlus, Plus, Trash2 } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 import type { NewsFeaturedSectionType } from "@/views/newPages/types/pagenew.type";
+import { ImageUrlUploadField } from "../image-url-upload-field";
 
 interface NewsFeaturedTabProps {
   data: NewsFeaturedSectionType;
@@ -104,49 +105,11 @@ export function NewsFeaturedTab({ data, onChange }: NewsFeaturedTabProps) {
         </div>
 
         <div className="space-y-2 md:col-span-2">
-          <div className="flex items-center justify-between gap-3">
-            <label className="text-xs font-bold text-[#1E1917]">
-              Hình ảnh bìa bài viết tiêu điểm
-            </label>
-            <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#9A1C1F]/10 text-[#9A1C1F] hover:bg-[#9A1C1F]/20 text-xs font-bold cursor-pointer transition-colors">
-              <ImagePlus className="w-4 h-4" />
-              Chọn ảnh từ máy
-              <input
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={(e) => {
-                  const file = e.target.files?.[0];
-                  if (!file) return;
-                  const reader = new FileReader();
-                  reader.onload = () => {
-                    if (typeof reader.result === "string") {
-                      onChange({ ...data, imageUrl: reader.result });
-                    }
-                  };
-                  reader.readAsDataURL(file);
-                  e.target.value = "";
-                }}
-              />
-            </label>
-          </div>
-          <input
-            type="text"
+          <ImageUrlUploadField
+            label="Hình ảnh bìa bài viết tiêu điểm"
             value={data.imageUrl}
-            onChange={(e) => onChange({ ...data, imageUrl: e.target.value })}
-            placeholder="https://... hoặc chọn ảnh từ máy"
-            aria-label="URL hình ảnh bìa bài viết tiêu điểm"
-            className="w-full px-3.5 py-2 rounded-xl border border-[#d9c7ae] text-xs text-[#1E1917]"
+            onChange={(imageUrl) => onChange({ ...data, imageUrl })}
           />
-          {data.imageUrl.trim() && (
-            // URL đang được nhập có thể chưa hoàn chỉnh; ảnh xem trước không cần bộ tối ưu Next.js.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img
-              src={data.imageUrl.trim()}
-              alt="Xem trước ảnh bìa bài viết tiêu điểm"
-              className="w-full max-w-xs aspect-video object-cover rounded-lg border border-[#d9c7ae]"
-            />
-          )}
         </div>
 
         <div className="space-y-1.5 md:col-span-2">

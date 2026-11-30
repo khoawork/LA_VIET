@@ -161,6 +161,7 @@ export const AboutPartnersSectionSchema = z.object({
   heading: z.string().default(""),
   items: z.array(AboutPartnerSchema).default([]),
   testimonial: AboutTestimonialSchema,
+  testimonials: z.array(AboutTestimonialSchema).optional().default([]),
 });
 
 /**

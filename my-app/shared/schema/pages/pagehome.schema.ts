@@ -113,9 +113,12 @@ export const HomePartnerItemSchema = z.union([
   z.object({
     name: z.string(),
     subtitle: z.string().default(""),
+    logo: z.string().optional().default(""),
   }),
 ]).transform((partner) =>
-  typeof partner === "string" ? { name: partner, subtitle: "" } : partner,
+  typeof partner === "string"
+    ? { name: partner, subtitle: "", logo: "" }
+    : { ...partner, logo: partner.logo ?? "" },
 );
 
 export const HomePartnersSectionSchema = z.object({

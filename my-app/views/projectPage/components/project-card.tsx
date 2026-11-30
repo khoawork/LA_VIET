@@ -8,7 +8,10 @@ export function ProjectCard({ project }: { project: ProjectRecord }) {
       id={`du-an-${project.id}`}
       className="group flex flex-col overflow-hidden rounded-md border border-[#EAE2D5]/80 bg-white shadow-[0_2px_8px_rgba(0,0,0,0.02)] transition-all duration-300 hover:shadow-xl"
     >
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAE2D5]">
+      <Link
+        href={`/projects/${project.slug}`}
+        className="relative aspect-[16/10] w-full overflow-hidden bg-[#EAE2D5] block"
+      >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={project.image}
@@ -28,7 +31,7 @@ export function ProjectCard({ project }: { project: ProjectRecord }) {
             </span>
           </div>
         )}
-      </div>
+      </Link>
 
       <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
         <div>
@@ -37,7 +40,9 @@ export function ProjectCard({ project }: { project: ProjectRecord }) {
             {project.location}
           </p>
           <h3 className="text-lg font-bold leading-snug text-[#1E1917] transition-colors group-hover:text-[#9A1C1F] sm:text-xl">
-            {project.name}
+            <Link href={`/projects/${project.slug}`}>
+              {project.name}
+            </Link>
           </h3>
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#5C544E]">
             {project.description}
@@ -62,7 +67,7 @@ export function ProjectCard({ project }: { project: ProjectRecord }) {
             </strong>
           </span>
           <Link
-            href={`#du-an-${project.id}`}
+            href={`/projects/${project.slug}`}
             className="font-bold text-[#9A1C1F] hover:underline"
           >
             {project.button} →

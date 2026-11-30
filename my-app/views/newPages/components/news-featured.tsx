@@ -68,7 +68,7 @@ export function NewsFeatured({ data }: NewsFeaturedProps) {
 
             {/* Article Heading */}
             <h2 className="font-bold text-xl sm:text-2xl text-[#1E1917] leading-snug group-hover:text-[#9A1C1F] transition-colors">
-              <Link href={`#${item.slug}`}>{item.title}</Link>
+              <Link href={`/news/${item.slug}`}>{item.title}</Link>
             </h2>
 
             {/* Summary */}
@@ -101,7 +101,7 @@ export function NewsFeatured({ data }: NewsFeaturedProps) {
           {/* Footer Actions */}
           <div className="mt-8 pt-4 border-t border-[#EAE2D5]/70 flex items-center justify-between text-xs">
             {item.buttonText && <Link
-              href={`#${item.slug}`}
+              href={`/news/${item.slug}`}
               className="font-bold text-[#9A1C1F] hover:underline uppercase tracking-wider inline-flex items-center gap-1.5 transition-transform group/link"
             >
               <span>{item.buttonText}</span>

@@ -28,7 +28,7 @@ export function AboutHero({ data }: AboutHeroProps) {
             <span>{badge}</span>
           </div>
 
-          <h1 className="flex flex-col tracking-tight text-3xl sm:text-4xl lg:text-5xl font-bold uppercase text-[#1E1917] leading-tight sm:leading-[1.15]">
+          <h1 className="flex flex-col text-xl sm:text-2xl lg:text-4xl xl:text-5xl font-bold tracking-tight uppercase text-[#231F20] leading-[1.24]">
             <FormattedColorText text={heading} as="span" />
           </h1>
 

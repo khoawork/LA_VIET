@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { UploadCloud, Image as ImageIcon, Trash2, Loader2, CheckCircle2 } from "lucide-react";
+import { UploadCloud, Image as ImageIcon, Trash2, Loader2, CheckCircle2, AlertCircle } from "lucide-react";
+import { uploadImage } from "@/views/adminPage/services/image-upload.service";
 
 interface Props {
   label?: string;
@@ -18,6 +19,7 @@ export function BrandingLogoUploader({
 }: Props) {
   const [uploading, setUploading] = useState(false);
   const [uploadSuccess, setUploadSuccess] = useState(false);
+  const [uploadError, setUploadError] = useState("");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileUpload = async (file: File) => {
@@ -26,47 +28,16 @@ export function BrandingLogoUploader({
     try {
       setUploading(true);
       setUploadSuccess(false);
+      setUploadError("");
 
-      const formData = new FormData();
-      formData.append("file", file);
-      formData.append("folder", "La_Viet_Branding");
-
-      const res = await fetch("/api/upload", {
-        method: "POST",
-        body: formData,
-      });
-
-      const json = await res.json().catch(() => null);
-
-      if (res.ok && json?.success && json?.data?.url) {
-        onChange(json.data.url);
-        setUploadSuccess(true);
-        setTimeout(() => setUploadSuccess(false), 3000);
-      } else {
-        // Fallback: đọc base64 nếu API upload có vấn đề
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const base64 = e.target?.result as string;
-          if (base64) {
-            onChange(base64);
-            setUploadSuccess(true);
-            setTimeout(() => setUploadSuccess(false), 3000);
-          }
-        };
-        reader.readAsDataURL(file);
-      }
-    } catch {
-      // Fallback base64
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const base64 = e.target?.result as string;
-        if (base64) {
-          onChange(base64);
-          setUploadSuccess(true);
-          setTimeout(() => setUploadSuccess(false), 3000);
-        }
-      };
-      reader.readAsDataURL(file);
+      const uploaded = await uploadImage(file);
+      onChange(uploaded.url);
+      setUploadSuccess(true);
+      setTimeout(() => setUploadSuccess(false), 3000);
+    } catch (err) {
+      setUploadError(
+        err instanceof Error ? err.message : "Không thể tải logo lên Cloudinary."
+      );
     } finally {
       setUploading(false);
     }
@@ -167,7 +138,13 @@ export function BrandingLogoUploader({
           {uploadSuccess && (
             <div className="flex items-center gap-1 text-[11px] text-emerald-600 font-semibold mt-1">
               <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Đã tải ảnh lên và cập nhật thành công!</span>
+              <span>Đã tải logo lên Cloudinary thành công!</span>
+            </div>
+          )}
+          {uploadError && (
+            <div className="flex items-center gap-1 text-[11px] text-rose-600 font-semibold mt-1">
+              <AlertCircle className="w-3.5 h-3.5" />
+              <span>{uploadError}</span>
             </div>
           )}
         </div>

@@ -34,7 +34,7 @@ export function HomeHero({ data }: HomeHeroProps) {
 
       <div className="relative z-10 w-full px-6 sm:px-10 lg:px-16 xl:px-20 pt-8 pb-10 lg:pt-10 lg:pb-12">
         <div className="max-w-4xl lg:max-w-[62%] space-y-7">
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold tracking-tight text-[#231F20] leading-[1.24]">
+          <h2 className="text-xl sm:text-2xl lg:text-4xl xl:text-5xl font-bold tracking-tight text-[#231F20] leading-[1.24]">
             {data.highlightWord && data.title.includes(data.highlightWord) ? (
               <>
                 {data.title.split(data.highlightWord)[0]}
@@ -61,14 +61,36 @@ export function HomeHero({ data }: HomeHeroProps) {
                 {data.primaryButton.text} <span>→</span>
               </Link>
             )}
-            {data.secondaryButton.text && data.secondaryButton.href && (
-              <Link
-                href={data.secondaryButton.href}
-                className="px-8 py-4 rounded-xs bg-white hover:bg-[#F2ECE1] text-[#231F20] border border-[#DCD5C7] text-xs font-bold uppercase tracking-[0.14em] transition-colors"
-              >
-                {data.secondaryButton.text}
-              </Link>
-            )}
+            {data.secondaryButton.text &&
+              (data.secondaryButton.href.trim() ? (
+                data.secondaryButton.href.trim().startsWith("http") ||
+                data.secondaryButton.href.trim().toLowerCase().endsWith(".pdf") ? (
+                  <a
+                    href={data.secondaryButton.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download
+                    className="px-8 py-4 rounded-xs bg-white hover:bg-[#F2ECE1] text-[#231F20] border border-[#DCD5C7] text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+                  >
+                    {data.secondaryButton.text}
+                  </a>
+                ) : (
+                  <Link
+                    href={data.secondaryButton.href}
+                    className="px-8 py-4 rounded-xs bg-white hover:bg-[#F2ECE1] text-[#231F20] border border-[#DCD5C7] text-xs font-bold uppercase tracking-[0.14em] transition-colors"
+                  >
+                    {data.secondaryButton.text}
+                  </Link>
+                )
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  className="px-8 py-4 rounded-xs bg-white text-[#231F20] border border-[#DCD5C7] text-xs font-bold uppercase tracking-[0.14em] opacity-100 cursor-default"
+                >
+                  {data.secondaryButton.text}
+                </button>
+              ))}
           </div>
         </div>
       </div>

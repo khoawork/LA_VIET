@@ -36,7 +36,7 @@ export function AboutOrganization({ data }: AboutOrganizationProps) {
           <span className="text-[#9A1C1F] text-xs font-bold uppercase tracking-[0.2em] block">
             {badge}
           </span>
-          <h2 className="text-[#1E1917] text-2xl sm:text-3xl font-bold uppercase leading-snug">
+          <h2 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-bold tracking-tight uppercase text-[#231F20] leading-[1.24]">
             {heading}
           </h2>
           <p className="text-[#5C544E] text-xs sm:text-sm font-normal leading-relaxed">

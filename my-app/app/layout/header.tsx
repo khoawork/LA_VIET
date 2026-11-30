@@ -15,7 +15,6 @@ import {
   Mail,
   ShieldCheck,
   X,
-  KeyRound,
 } from "lucide-react";
 
 interface CurrentUser {
@@ -165,7 +164,7 @@ export default function Header() {
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
 
   // Trạng thái Form đăng nhập trong Modal
-  const [loginEmail, setLoginEmail] = useState("admin@laviet.vn");
+  const [loginEmail, setLoginEmail] = useState("");
   const [loginPassword, setLoginPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [isLoggingIn, setIsLoggingIn] = useState(false);
@@ -206,12 +205,7 @@ export default function Header() {
     if (user) {
       setIsMenuOpen((prev) => !prev);
     } else {
-      const redirectUri = window.location.origin + "/admin/login";
-      const keycloakBaseUrl =
-        process.env.NEXT_PUBLIC_KEYCLOAK_URL || "http://localhost:8888";
-      window.location.href = `${keycloakBaseUrl}/realms/sso-platform/protocol/openid-connect/auth?client_id=app-b&response_type=code&redirect_uri=${encodeURIComponent(
-        redirectUri
-      )}&scope=openid profile email`;
+      setIsLoginModalOpen(true);
     }
   }
 
@@ -499,32 +493,6 @@ export default function Header() {
               </div>
             )}
 
-            {/* Nút Đăng nhập SSO Hub */}
-            <div className="mb-4">
-              <button
-                type="button"
-                onClick={() => {
-                  const redirectUri = window.location.origin + "/admin/login";
-                  const keycloakBaseUrl = process.env.NEXT_PUBLIC_KEYCLOAK_URL || "http://localhost:8888";
-                  window.location.href = `${keycloakBaseUrl}/realms/sso-platform/protocol/openid-connect/auth?client_id=app-b&response_type=code&redirect_uri=${encodeURIComponent(redirectUri)}&scope=openid profile email`;
-                }}
-                className="w-full py-2.5 px-4 rounded-xl font-bold text-xs bg-[#d1a25b] hover:bg-[#b88c47] text-[#1E1917] shadow-sm flex items-center justify-center gap-2 transition-all cursor-pointer"
-              >
-                <KeyRound className="w-4 h-4 text-[#1E1917]" />
-                <span>ĐĂNG NHẬP VỚI SSO HUB</span>
-              </button>
-              <div className="relative my-3">
-                <div className="absolute inset-0 flex items-center">
-                  <div className="w-full border-t border-[#EAE2D5]" />
-                </div>
-                <div className="relative flex justify-center text-[10px]">
-                  <span className="bg-white px-2 font-bold uppercase tracking-wider text-stone-400">
-                    HOẶC TÀI KHOẢN NỘI BỘ
-                  </span>
-                </div>
-              </div>
-            </div>
-
             {/* Form đăng nhập */}
             <form onSubmit={handleQuickLogin} className="space-y-4">
               <div className="space-y-1">
@@ -540,7 +508,7 @@ export default function Header() {
                     required
                     value={loginEmail}
                     onChange={(e) => setLoginEmail(e.target.value)}
-                    placeholder="admin@laviet.vn"
+                    placeholder="Nhập email..."
                     className="w-full pl-9 pr-3 py-2.5 rounded-xl border border-[#EAE2D5] bg-white text-xs text-[#1E1917] focus:border-[#9A1C1F] focus:outline-none"
                   />
                 </div>

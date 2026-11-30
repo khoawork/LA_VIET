@@ -2,6 +2,7 @@
 
 import { Handshake } from "lucide-react";
 import type { HomePartnersSectionType } from "@/views/homePage/types/pagehome.type";
+import { ImageUrlUploadField } from "../image-url-upload-field";
 
 interface HomePartnersTabProps {
   data: HomePartnersSectionType;
@@ -11,7 +12,7 @@ interface HomePartnersTabProps {
 export function HomePartnersTab({ data, onChange }: HomePartnersTabProps) {
   const handlePartnerChange = (
     index: number,
-    field: "name" | "subtitle",
+    field: "name" | "subtitle" | "logo",
     val: string,
   ) => {
     const updated = [...data.partners];
@@ -22,7 +23,7 @@ export function HomePartnersTab({ data, onChange }: HomePartnersTabProps) {
   const addPartner = () => {
     onChange({
       ...data,
-      partners: [...data.partners, { name: "", subtitle: "" }],
+      partners: [...data.partners, { name: "", subtitle: "", logo: "" }],
     });
   };
 
@@ -117,22 +118,20 @@ export function HomePartnersTab({ data, onChange }: HomePartnersTabProps) {
                     Xóa
                   </button>
                 </div>
+                <ImageUrlUploadField
+                  label="Logo công ty"
+                  value={partner.logo ?? ""}
+                  onChange={(url) => handlePartnerChange(idx, "logo", url)}
+                  fit="contain"
+                />
                 <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-stone-500 uppercase">Tên đối tác</span>
+                  <span className="text-[10px] font-bold text-stone-500 uppercase">Tên công ty</span>
                   <input
                     type="text"
                     value={partner.name}
                     onChange={(e) => handlePartnerChange(idx, "name", e.target.value)}
+                    placeholder="Nhập tên công ty / đối tác..."
                     className="w-full px-3 py-2 rounded-lg border border-[#e2d3bf] text-xs font-normal text-stone-700 bg-white"
-                  />
-                </label>
-                <label className="block space-y-1">
-                  <span className="text-[10px] font-bold text-stone-500 uppercase">Dòng mô tả</span>
-                  <input
-                    type="text"
-                    value={partner.subtitle}
-                    onChange={(e) => handlePartnerChange(idx, "subtitle", e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border border-[#e2d3bf] text-xs text-stone-600 bg-white"
                   />
                 </label>
               </div>

@@ -91,7 +91,7 @@ export function HomeNews({ data }: HomeNewsProps) {
           <span className="text-xs font-bold tracking-[0.22em] text-[#9A221A] uppercase">
             {data.tagline}
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#231F20] tracking-tight">
+          <h2 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-bold tracking-tight text-[#231F20] leading-[1.24]">
             {data.title}
           </h2>
           {data.description && (
@@ -148,7 +148,7 @@ export function HomeNews({ data }: HomeNewsProps) {
               </div>
 
               <div className="pt-3 border-t border-[#E8E2D5]/70 flex items-center justify-between text-xs font-bold text-[#9A221A]">
-                <Link href="/news" className="hover:underline">Đọc tiếp →</Link>
+                <Link href={`/news/${art.slug}`} className="hover:underline">Đọc tiếp →</Link>
                 <button
                   type="button"
                   onClick={() => void shareArticle(art)}

@@ -2,7 +2,7 @@
 
 import { Sparkles, Layers, Image as ImageIcon, Plus, Trash2 } from "lucide-react";
 import type { HomeHeroSectionType } from "@/views/homePage/types/pagehome.type";
-import { ImagePreview } from "../image-preview";
+import { ImageUrlUploadField } from "../image-url-upload-field";
 
 interface HomeHeroTabProps {
   data: HomeHeroSectionType;
@@ -167,49 +167,11 @@ export function HomeHeroTab({ data, onChange }: HomeHeroTabProps) {
           </div>
 
           <div className="space-y-2">
-            <div className="flex items-center justify-between">
-              <label className="text-[11px] font-semibold text-stone-600">
-                Hình ảnh Hero (URL hoặc tải từ máy tính)
-              </label>
-              <label className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#a21f1f]/10 text-[#a21f1f] hover:bg-[#a21f1f]/20 text-[11px] font-bold cursor-pointer transition-colors">
-                <ImageIcon className="w-3.5 h-3.5" />
-                <span>Chọn ảnh từ máy</span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) {
-                      const reader = new FileReader();
-                      reader.onload = (ev) => {
-                        const base64 = ev.target?.result as string;
-                        if (base64) {
-                          onChange({
-                            ...data,
-                            image: { src: base64 },
-                          });
-                        }
-                      };
-                      reader.readAsDataURL(file);
-                    }
-                  }}
-                />
-              </label>
-            </div>
-            <input
-              type="text"
-              value={data.image?.src}
-              onChange={(e) =>
-                onChange({
-                  ...data,
-                  image: { src: e.target.value },
-                })
-              }
-              placeholder="https://... hoặc chọn file từ máy"
-              className="w-full px-3 py-2 rounded-lg border border-[#e2d3bf] text-xs font-mono bg-white truncate"
+            <ImageUrlUploadField
+              label="Hình ảnh Hero"
+              value={data.image?.src ?? ""}
+              onChange={(src) => onChange({ ...data, image: { src } })}
             />
-            <ImagePreview src={data.image?.src ?? ""} alt="Xem trước ảnh Hero" />
           </div>
         </div>
 

@@ -21,7 +21,7 @@ export function ProjectCta({ cta }: { cta?: ProjectCtaData }) {
               <IonIcon name={cta.eyebrow_icon} fallback="sparklesOutline" className="h-4 w-4 text-rose-300" />
               <span>{cta.eyebrow}</span>
             </div>
-            <h2 className="text-2xl font-bold uppercase leading-snug tracking-tight text-white sm:text-3xl md:text-4xl">
+            <h2 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-bold uppercase leading-[1.24] tracking-tight text-white">
               {cta.title}
             </h2>
             <p className="max-w-xl text-xs leading-relaxed text-rose-100/80 sm:text-sm">

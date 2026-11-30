@@ -56,7 +56,7 @@ export function HomeSpotlight({ data }: HomeSpotlightProps) {
               {data.tagline}
             </span>
 
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#231F20] leading-tight">
+            <h2 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-bold tracking-tight text-[#231F20] leading-[1.24]">
               {data.title}
             </h2>
 

@@ -619,7 +619,6 @@ async function seedPages() {
     },
   });
   await ensurePage("Trang Dự Án", "projects", projectPageProps);
-
   await ensurePage(contactPage.name, "contact", contactPage.props);
 }
 

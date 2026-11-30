@@ -5,7 +5,7 @@ export function ContactHeader({ data }: { data: PageContactProps["header"] }) {
   return (
     <header className="mb-10 flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
       <div className="max-w-3xl">
-        <h1 className="text-3xl font-black uppercase leading-[1.15] tracking-tight text-[#1E1917] sm:text-4xl md:text-5xl">{data.title}</h1>
+        <h1 className="text-xl sm:text-2xl lg:text-4xl xl:text-5xl font-bold uppercase leading-[1.24] tracking-tight text-[#231F20]">{data.title}</h1>
         <p className="mt-3 max-w-2xl text-xs leading-relaxed text-[#5C544E] sm:text-sm">{data.description}</p>
       </div>
       <div className="flex items-center gap-3.5 self-start rounded-2xl border border-[#EFE2D0] bg-[#FAF3E8] px-5 py-3.5 shadow-xs lg:self-auto">

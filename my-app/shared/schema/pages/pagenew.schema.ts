@@ -115,6 +115,12 @@ export const NewsSeoSectionSchema = z.object({
   ogImage: z.string().optional(),
 });
 
+export const NewsSidebarBannerSchema = z.object({
+  imageUrl: z.string().default(""),
+  link: z.string().default(""),
+  title: z.string().optional().default(""),
+});
+
 // =================================================================
 // SCHEMA TỔNG HỢP CHO TOÀN BỘ CẤU TRÚC PROPS JSON CỦA TRANG NEWS
 // Khớp với cột `props Json` trong Prisma model Page (pages.prisma)
@@ -126,6 +132,7 @@ export const PageNewPropsSchema = z.object({
   stats: NewsStatsSectionSchema,
   cta: NewsCtaSectionSchema,
   seo: NewsSeoSectionSchema.optional(),
+  sidebarBanners: z.array(NewsSidebarBannerSchema).optional().default([]),
 });
 
 // =================================================================

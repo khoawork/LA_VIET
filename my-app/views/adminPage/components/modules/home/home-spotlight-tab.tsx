@@ -1,8 +1,8 @@
 "use client";
 
-import { Award, Image as ImageIcon, Plus, Trash2 } from "lucide-react";
+import { Award, Plus, Trash2 } from "lucide-react";
 import type { HomeSpotlightSectionType } from "@/views/homePage/types/pagehome.type";
-import { ImagePreview } from "../image-preview";
+import { ImageUrlUploadField } from "../image-url-upload-field";
 
 interface HomeSpotlightTabProps {
   data: HomeSpotlightSectionType;
@@ -51,41 +51,11 @@ export function HomeSpotlightTab({ data, onChange }: HomeSpotlightTabProps) {
           </div>
 
           <div className="space-y-1.5">
-            <div className="flex items-center justify-between">
-              <label className="text-xs font-bold text-[#1E1917]">
-                Ảnh tiêu điểm (URL hoặc từ máy)
-              </label>
-              <label className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg bg-[#a21f1f]/10 text-[#a21f1f] hover:bg-[#a21f1f]/20 text-[10px] font-bold cursor-pointer transition-colors">
-                <ImageIcon className="w-3 h-3" />
-                <span>Chọn ảnh</span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) {
-                      const reader = new FileReader();
-                      reader.onload = (ev) => {
-                        const base64 = ev.target?.result as string;
-                        if (base64) {
-                          onChange({ ...data, image: base64 });
-                        }
-                      };
-                      reader.readAsDataURL(file);
-                    }
-                  }}
-                />
-              </label>
-            </div>
-            <input
-              type="text"
+            <ImageUrlUploadField
+              label="Ảnh tiêu điểm"
               value={data.image}
-              onChange={(e) => onChange({ ...data, image: e.target.value })}
-              placeholder="https://... hoặc chọn file từ máy tính"
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#e2d3bf] text-xs font-mono bg-white focus:outline-none focus:border-[#a21f1f] truncate"
+              onChange={(image) => onChange({ ...data, image })}
             />
-            <ImagePreview src={data.image} alt="Xem trước ảnh tiêu điểm" />
           </div>
         </div>
 
@@ -119,55 +89,18 @@ export function HomeSpotlightTab({ data, onChange }: HomeSpotlightTabProps) {
             Con dấu thương hiệu (Seal Stamp)
           </span>
 
+          <ImageUrlUploadField
+            label="Logo con dấu"
+            value={data.seal.logo}
+            onChange={(logo) =>
+              onChange({
+                ...data,
+                seal: { ...data.seal, logo },
+              })
+            }
+            fit="contain"
+          />
           <div className="space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <label className="text-[10px] font-bold text-stone-500 uppercase">
-                Logo con dấu
-              </label>
-              <label className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#a21f1f]/10 text-[#a21f1f] hover:bg-[#a21f1f]/20 text-[10px] font-bold cursor-pointer">
-                <ImageIcon className="w-3 h-3" />
-                Chọn logo
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) {
-                      const reader = new FileReader();
-                      reader.onload = (ev) => {
-                        const base64 = ev.target?.result as string;
-                        if (base64) {
-                          onChange({
-                            ...data,
-                            seal: { ...data.seal, logo: base64 },
-                          });
-                        }
-                      };
-                      reader.readAsDataURL(file);
-                      e.target.value = "";
-                    }
-                  }}
-                />
-              </label>
-            </div>
-            <label className="block space-y-1">
-              <span className="text-[10px] font-bold text-stone-500 uppercase">
-                URL logo
-              </span>
-              <input
-                type="text"
-                value={data.seal.logo}
-                onChange={(e) =>
-                  onChange({
-                    ...data,
-                    seal: { ...data.seal, logo: e.target.value },
-                  })
-                }
-                placeholder="https://... hoặc chọn logo từ máy"
-                className="w-full px-2.5 py-1.5 rounded-lg border border-[#e2d3bf] text-xs font-mono bg-white truncate"
-              />
-            </label>
             <div className="flex items-center gap-3">
               {data.seal.logo ? (
                 // URL đang nhập có thể thuộc máy chủ ảnh bất kỳ.

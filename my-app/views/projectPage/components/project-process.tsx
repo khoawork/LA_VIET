@@ -14,7 +14,7 @@ export function ProjectProcess({
         <span className="mb-3 block text-xs font-bold uppercase tracking-[0.25em] text-[#9A1C1F]">
           {procedure.eyebrow}
         </span>
-        <h2 className="text-2xl font-bold uppercase leading-snug tracking-tight text-[#1E1917] sm:text-3xl md:text-4xl">
+        <h2 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-bold uppercase leading-[1.24] tracking-tight text-[#231F20]">
           {procedure.title}
         </h2>
         {procedure.description && (

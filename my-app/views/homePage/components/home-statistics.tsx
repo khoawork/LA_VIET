@@ -59,7 +59,7 @@ export function HomeStatistics({ data }: HomeStatisticsProps) {
             <span className="w-2.5 h-2.5 bg-[#B91C1C] shrink-0" />
             {data.tagline}
           </span>
-          <h2 className="text-3xl py-2 sm:text-4xl lg:text-5xl font-bold text-[#231F20] tracking-tight">
+          <h2 className="text-lg sm:text-xl lg:text-3xl xl:text-4xl font-bold tracking-tight text-[#231F20] leading-[1.24] py-2">
             {data.title}
           </h2>
         </div>
