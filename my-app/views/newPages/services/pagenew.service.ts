@@ -125,6 +125,10 @@ export class PageNewService {
             ogImage: data.props.seo.ogImage ?? current.props.seo?.ogImage,
           }
         : current.props.seo,
+      sidebarBanners:
+        data.props?.sidebarBanners ??
+        current.props.sidebarBanners ??
+        [],
     };
 
     // Validate toàn bộ cấu trúc trước khi lưu vào DB

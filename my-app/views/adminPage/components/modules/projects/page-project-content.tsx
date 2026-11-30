@@ -54,6 +54,7 @@ export function PageProjectContent() {
             contacts: [],
             actions: [],
           },
+          sidebarBanners: data.props.sidebarBanners ?? [],
         });
       })
       .catch((err: Error) => {
