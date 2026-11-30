@@ -45,7 +45,6 @@ export function ProductsHero({
           </div>
         </div>
 
-        {/* Title, Description & Dynamic Metrics */}
         <div className="space-y-4">
           <h1 className="text-xl sm:text-2xl lg:text-4xl xl:text-5xl font-bold uppercase text-[#231F20] leading-[1.24] tracking-tight whitespace-pre-line">
             {heading}

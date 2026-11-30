@@ -21,7 +21,6 @@ export function AboutHero({ data }: AboutHeroProps) {
       <div className="w-80 h-80 bottom-0 left-1/3 absolute bg-[#96671E]/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center relative z-10">
-        {/* Left Column: Heading & Mission Narrative */}
         <div className={`${sealTitle || sealSubtitle ? "lg:col-span-8" : "lg:col-span-12"} space-y-6`}>
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#FAF1EC] border border-[#F2C2BB]/40 text-[#9A1C1F] text-xs font-bold uppercase tracking-wider">
             <Award className="w-4 h-4" />
