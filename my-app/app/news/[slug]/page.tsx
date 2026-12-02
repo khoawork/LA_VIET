@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { prisma } from "@/prisma/prisma.service";
 import { AppBreadcrumb } from "@/shared/components";
+import { RichDescription } from "@/shared/components/rich-description";
 import { SidebarBannersDisplay } from "@/shared/components/sidebar-banners-display";
 import type { NewsSidebarBannerType } from "@/views/newPages/types/pagenew.type";
 
@@ -177,12 +178,13 @@ async function NewsDetailContent({
               </div>
             </div>
 
-            {/* Khung tóm tắt nổi bật (Callout) */}
+            {/* Khung tóm tắt / nội dung chi tiết */}
             {article.description && (
               <div className="border-l-4 border-[#9A1C1F] bg-[#FAF7F2] rounded-r-xl p-5 sm:p-6">
-                <p className="text-sm sm:text-base italic text-[#231F20] leading-relaxed whitespace-pre-line">
-                  {article.description}
-                </p>
+                <RichDescription
+                  content={article.description}
+                  className="text-sm sm:text-base text-[#231F20] leading-relaxed"
+                />
               </div>
             )}
 

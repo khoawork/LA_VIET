@@ -22,6 +22,7 @@ import { CategoryFilterSelect } from "./category-filter-select";
 import { PagePagination } from "@/shared/components/page-pagination";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { ImageUploadField } from "./image-upload-field";
+import { WordDescriptionEditor } from "./word-description-editor";
 import { deleteManagedImageByUrl, saveWithImage } from "../../services/image-upload.service";
 
 type CategoryTab = "projectCategories" | "productCategories";
@@ -1202,19 +1203,12 @@ export function AdminCategoriesView() {
                 </div>
               </div>
 
-              <div className="space-y-1">
-                <label className="text-xs font-bold text-[#1E1917]">
-                  Mô tả tóm tắt nội dung <span className="text-red-600">*</span>
-                </label>
-                <textarea
-                  rows={4}
-                  required
-                  placeholder="Nhập đoạn trích tóm tắt bài viết..."
-                  value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-[#d9c7ae] text-xs text-[#5C544E] leading-relaxed"
-                />
-              </div>
+              <WordDescriptionEditor
+                label="Mô tả nội dung bài viết"
+                required
+                value={formData.description}
+                onChange={(description) => setFormData({ ...formData, description })}
+              />
 
               {/* Modal Footer Actions */}
               <div className="pt-4 border-t border-[#d9c7ae] flex items-center justify-end gap-3">

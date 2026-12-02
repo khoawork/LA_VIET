@@ -1,4 +1,5 @@
 import { NotFoundException } from "@/shared/common/app-error";
+import { CloudinaryService } from "@/shared/services/cloudinary.service";
 import { projectRepository, ProjectRepository } from "./project.repository";
 import { ProjectListDetailResponseType, ProjectPatchSchemaType, ProjectQuerySchemaType, ProjectRequestType, ProjectResponseType } from "./project.type";
 
@@ -14,7 +15,12 @@ export class ProjectService {
   }
 
   async deleteProject(id: number) {
-    return this.projectRepository.deleteProject(id);
+    const existing = await this.projectRepository.getProjectById(id);
+    const deleted = await this.projectRepository.deleteProject(id);
+    if (existing) {
+      await CloudinaryService.deleteRecordMedia(existing);
+    }
+    return deleted;
   }
 
   async getProjectByIds(ids: number[]): Promise<ProjectListDetailResponseType> {

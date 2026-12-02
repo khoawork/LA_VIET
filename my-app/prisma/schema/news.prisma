@@ -12,7 +12,7 @@ model News {
     preside     String
     presideIcon String
     date        DateTime
-    description String    @db.Text
+    description String    @db.LongText
     button      String
     slug        String    @unique
     reading     String

@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, PackageOpen, Loader2 } from "lucide-react";
 import { PagePagination } from "@/shared/components/page-pagination";
+import { stripHtmlTags } from "@/shared/components/rich-description";
 import { ProductItem } from "../types";
 
 interface ProductsGridProps {
@@ -104,7 +105,7 @@ export function ProductsGrid({
                         </Link>
                       </h3>
                       <p className="text-[#61524D] text-[12px] leading-[19.5px] font-normal line-clamp-3 pt-1">
-                        {item.description}
+                        {stripHtmlTags(item.description)}
                       </p>
                     </div>
 

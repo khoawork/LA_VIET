@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { prisma } from "@/prisma/prisma.service";
 import { AppBreadcrumb } from "@/shared/components";
+import { RichDescription } from "@/shared/components/rich-description";
 import { SidebarBannersDisplay } from "@/shared/components/sidebar-banners-display";
 import type { SidebarBannerType } from "@/shared/schema/pages/sidebar-banner.schema";
 
@@ -139,9 +140,10 @@ async function ProjectDetailContent({
             {/* Khung tóm tắt nổi bật */}
             {project.description && (
               <div className="border-l-4 border-[#9A1C1F] bg-[#FAF7F2] rounded-r-xl p-5 sm:p-6">
-                <p className="text-sm sm:text-base italic text-[#231F20] leading-relaxed whitespace-pre-line">
-                  {project.description}
-                </p>
+                <RichDescription
+                  content={project.description}
+                  className="text-sm sm:text-base text-[#231F20] leading-relaxed"
+                />
               </div>
             )}
 

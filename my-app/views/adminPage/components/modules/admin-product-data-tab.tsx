@@ -8,6 +8,7 @@ import { PagePagination } from "@/shared/components/page-pagination";
 import { useDebouncedValue } from "@/shared/hooks/use-debounced-value";
 import { ProjectQuantityColorPicker } from "./projects/project-quantity-color-picker";
 import { ImageUploadField } from "./image-upload-field";
+import { WordDescriptionEditor } from "./word-description-editor";
 import {
   deleteManagedImageByUrl,
   saveWithImage,
@@ -303,18 +304,13 @@ function ProductFormModal({
                 onFileChange={setImageFile}
               />
             </div>
-            <label className="space-y-1.5 text-xs font-semibold sm:col-span-2">
-              Mô tả
-              <textarea
-                rows={3}
-                maxLength={1000}
+            <div className="sm:col-span-2">
+              <WordDescriptionEditor
+                label="Mô tả sản phẩm"
                 value={form.description}
-                onChange={(event) =>
-                  setForm({ ...form, description: event.target.value })
-                }
-                className={inputClass}
+                onChange={(description) => setForm({ ...form, description })}
               />
-            </label>
+            </div>
             {(
               [
                 ["dimension", "Kích thước"],

@@ -25,7 +25,7 @@ export const ProductsRequestSchema = z.object({
     .max(100, { message: "Title must be less than 100 characters" }),
   description: z
     .string()
-    .max(1000, { message: "Description must be less than 1000 characters" }),
+    .max(200000, { message: "Description is too long" }),
   props: z.record(z.string(), z.json()),
   slug: z
     .string()

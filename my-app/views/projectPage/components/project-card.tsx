@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MapPin } from "lucide-react";
+import { stripHtmlTags } from "@/shared/components/rich-description";
 import type { ProjectRecord } from "../types/project.type";
 
 export function ProjectCard({ project }: { project: ProjectRecord }) {
@@ -45,7 +46,7 @@ export function ProjectCard({ project }: { project: ProjectRecord }) {
             </Link>
           </h3>
           <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-[#5C544E]">
-            {project.description}
+            {stripHtmlTags(project.description)}
           </p>
           {project.material && (
             <div className="mt-4 border-t border-[#EAE2D5]/60 pt-3 text-sm">

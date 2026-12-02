@@ -17,7 +17,7 @@ export const ProjectRequestSchema = z.object({
     .max(500, { message: "Caption must be less than 500 characters" }),
   description: z
     .string()
-    .max(1000, { message: "Description must be less than 1000 characters" }),
+    .max(200000, { message: "Description is too long" }),
   material: z
     .string()
     .max(500, { message: "Material must be less than 500 characters" }),

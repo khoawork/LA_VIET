@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Share2 } from "lucide-react";
+import { stripHtmlTags } from "@/shared/components/rich-description";
 import type { HomeNewsArticleType, HomeNewsSectionType } from "../types/pagehome.type";
 
 export function useSelectedNewsArticles(ids: number[]) {
@@ -143,7 +144,7 @@ export function HomeNews({ data }: HomeNewsProps) {
                   {art.name}
                 </h3>
                 <p className="text-xs sm:text-sm text-[#68625B] leading-relaxed line-clamp-3">
-                  {art.description}
+                  {stripHtmlTags(art.description)}
                 </p>
               </div>
 

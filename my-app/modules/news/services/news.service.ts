@@ -2,6 +2,7 @@ import {
   newsRepository,
   NewsRepository,
 } from "../repositories/news.repository";
+import { CloudinaryService } from "@/shared/services/cloudinary.service";
 import {
   newsCatesRepository,
   NewsCatesRepository,
@@ -133,8 +134,10 @@ export class NewsService {
   }
 
   async deleteNews(id: number): Promise<NewsWithCategory> {
-    await this.getNewsById(id);
-    return await this.repo.delete(id);
+    const existing = await this.getNewsById(id);
+    const deleted = await this.repo.delete(id);
+    await CloudinaryService.deleteRecordMedia(existing);
+    return deleted;
   }
 }
 

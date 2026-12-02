@@ -3,6 +3,7 @@
 import { Newspaper, Loader2, Plus, X, AlertCircle } from "lucide-react";
 import type { NewsCategoryData } from "./news-categories-management";
 import { ImageUrlUploadField } from "../image-url-upload-field";
+import { WordDescriptionEditor } from "../word-description-editor";
 
 interface NewsCreateArticleModalProps {
   isOpen: boolean;
@@ -139,19 +140,12 @@ export function NewsCreateArticleModal({
             onChange={(image) => onChange({ ...formData, image })}
           />
 
-          <div className="space-y-1">
-            <label className="text-xs font-bold text-[#1E1917]">
-              Mô tả tóm tắt nội dung <span className="text-red-600">*</span>
-            </label>
-            <textarea
-              rows={4}
-              required
-              placeholder="Nhập đoạn trích tóm tắt bài viết..."
-              value={formData.description}
-              onChange={(e) => onChange({ ...formData, description: e.target.value })}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-[#d9c7ae] text-xs text-[#5C544E] leading-relaxed focus:outline-none focus:border-[#a21f1f]"
-            />
-          </div>
+          <WordDescriptionEditor
+            label="Mô tả nội dung bài viết"
+            required
+            value={formData.description}
+            onChange={(description) => onChange({ ...formData, description })}
+          />
 
           <div className="pt-4 border-t border-[#d9c7ae] flex items-center justify-end gap-3">
             <button

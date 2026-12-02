@@ -11,6 +11,7 @@ import type {
 } from "../../../types/projects/project-data.type";
 import { CategoryFilterSelect } from "../category-filter-select";
 import { ImageUploadField } from "../image-upload-field";
+import { WordDescriptionEditor } from "../word-description-editor";
 import { saveWithImage } from "../../../services/image-upload.service";
 
 interface ProjectFormModalProps {
@@ -154,18 +155,13 @@ export function ProjectFormModal({
                 className={inputClass}
               />
             </label>
-            <label className="space-y-1.5 text-xs font-semibold md:col-span-2">
-              Mô tả
-              <textarea
-                rows={3}
-                maxLength={1000}
+            <div className="md:col-span-2">
+              <WordDescriptionEditor
+                label="Mô tả dự án"
                 value={form.description}
-                onChange={(e) =>
-                  setForm({ ...form, description: e.target.value })
-                }
-                className={inputClass}
+                onChange={(description) => setForm({ ...form, description })}
               />
-            </label>
+            </div>
             <label className="space-y-1.5 text-xs font-semibold">
               Chất liệu
               <input

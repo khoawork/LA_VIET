@@ -94,4 +94,73 @@ export class CloudinaryService {
   static async deleteImage(publicId: string, resourceType: "image" | "video" | "raw" = "image"): Promise<unknown> {
     return cloudinary.uploader.destroy(publicId, { resource_type: resourceType });
   }
+
+  /**
+   * Trích xuất publicId & resourceType từ URL Cloudinary thuộc thư mục cấu hình và xóa trên cloud
+   */
+  static async deleteByUrl(urlString: string): Promise<void> {
+    const folder = process.env.CLOUDINARY_FOLDER?.trim();
+    if (!folder || !urlString) return;
+
+    try {
+      const url = new URL(urlString);
+      if (url.protocol !== "https:" || url.hostname !== "res.cloudinary.com") return;
+      const parts = url.pathname.split("/").filter(Boolean);
+      const resourceType = parts[1];
+      if (
+        parts[0] !== process.env.CLOUDINARY_CLOUD_NAME ||
+        (resourceType !== "image" &&
+          resourceType !== "video" &&
+          resourceType !== "raw") ||
+        parts[2] !== "upload"
+      ) {
+        return;
+      }
+      const versionIndex = parts.findIndex(
+        (part, index) => index >= 3 && /^v\d+$/.test(part),
+      );
+      if (versionIndex < 0) return;
+      const assetPath = decodeURIComponent(
+        parts.slice(versionIndex + 1).join("/"),
+      );
+      const publicId =
+        resourceType === "raw"
+          ? assetPath
+          : assetPath.replace(
+              /\.(?:jpe?g|png|webp|gif|svg|avif|pdf|mp4|webm|ogg|mov)$/i,
+              "",
+            );
+      if (!publicId.startsWith(`${folder}/`)) return;
+      await this.deleteImage(publicId, resourceType);
+    } catch {
+      // Bỏ qua URL không hợp lệ hoặc ngoài Cloudinary
+    }
+  }
+
+  /**
+   * Xóa toàn bộ ảnh trên Cloudinary từ ảnh bìa và ảnh nhúng trong nội dung mô tả
+   */
+  static async deleteRecordMedia(record: {
+    image?: string | null;
+    description?: string | null;
+  }): Promise<void> {
+    const urls = new Set<string>();
+    if (record.image?.trim()) {
+      urls.add(record.image.trim());
+    }
+    if (record.description) {
+      const matches = record.description.match(
+        /https:\/\/res\.cloudinary\.com\/[^\s"'<>)]+/g,
+      );
+      if (matches) {
+        for (const match of matches) {
+          urls.add(match);
+        }
+      }
+    }
+    if (urls.size === 0) return;
+    await Promise.allSettled(
+      Array.from(urls).map((url) => this.deleteByUrl(url)),
+    );
+  }
 }

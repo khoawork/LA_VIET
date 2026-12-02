@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { User, Calendar, ArrowRight, Clock } from "lucide-react";
+import { stripHtmlTags } from "@/shared/components/rich-description";
 import { NewsItem } from "../types/news.type";
 
 interface NewsCardProps {
@@ -49,7 +50,7 @@ export function NewsCard({ article }: NewsCardProps) {
 
           {/* Description */}
           <p className="text-xs text-[#5C544E] leading-relaxed line-clamp-3 mt-2.5">
-            {article.description}
+            {stripHtmlTags(article.description)}
           </p>
         </div>
 

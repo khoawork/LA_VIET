@@ -8,7 +8,7 @@ model ProjectCategory {
 model Project {
   id          Int        @id @default(autoincrement())
   name        String
-  description String
+  description String     @db.LongText
   image       String
   location    String
   caption     String

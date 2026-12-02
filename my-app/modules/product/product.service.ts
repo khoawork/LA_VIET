@@ -1,5 +1,6 @@
 import { productRepository, ProductRepository } from "./product.repository";
 import { CreateProductType, ProductQueryType } from "./product.type";
+import { CloudinaryService } from "@/shared/services/cloudinary.service";
 
 export class ProductService {
     constructor(private readonly productRepository: ProductRepository) {}
@@ -21,7 +22,12 @@ export class ProductService {
     }
 
     async deleteProduct(id: number) {
-        return await this.productRepository.deleteProduct(id);
+        const existing = await this.productRepository.getProductById(id);
+        const deleted = await this.productRepository.deleteProduct(id);
+        if (existing) {
+            await CloudinaryService.deleteRecordMedia(existing);
+        }
+        return deleted;
     }
 }
 

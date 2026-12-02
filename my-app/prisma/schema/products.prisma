@@ -9,7 +9,7 @@ model ProductCategory {
 model Product {
     id          Int       @id @default(autoincrement())
     name        String
-    description String
+    description String    @db.LongText
     image       String
     title       String
     props       Json
